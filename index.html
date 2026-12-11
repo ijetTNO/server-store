@@ -90,6 +90,45 @@
   .gift { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: #241530; border: 1px solid #4a2a5e; border-radius: 12px; padding: 12px 16px; margin-bottom: 22px; }
   .gift b { color: #ff9dff; } .gift input { flex: 1; min-width: 180px; margin: 0; }
   .gift .hint { width: 100%; color: var(--muted); font-size: 13px; }
+  .shopbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 6px 0 16px; }
+  .shopbar input { flex: 1; min-width: 200px; margin: 0; }
+  select { padding: 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel2); color: var(--text); font-size: 15px; }
+  .shop { display: grid; grid-template-columns: 220px 1fr; gap: 22px; align-items: start; }
+  @media (max-width: 760px) { .shop { grid-template-columns: 1fr; } .cats { position: static !important; flex-direction: row !important; overflow-x: auto; } .cats button { white-space: nowrap; } }
+  .cats { position: sticky; top: 84px; display: flex; flex-direction: column; gap: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px; max-height: calc(100vh - 110px); overflow-y: auto; }
+  .cats button { background: transparent; color: var(--text); text-align: left; padding: 9px 12px; font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; gap: 8px; }
+  .cats button span.n { color: var(--muted); font-weight: 500; font-size: 12px; }
+  .cats button.on { background: var(--panel2); color: var(--gold2); box-shadow: inset 3px 0 0 var(--gold); }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .chip { padding: 6px 12px; font-size: 13px; border-radius: 999px; background: var(--panel2); color: var(--muted); border: 1px solid var(--line); }
+  .chip.on { color: #111; }
+  .catHead { display: flex; align-items: baseline; gap: 12px; margin: 0 0 4px; }
+  .catHead h2 { margin: 0; font-size: 24px; } .catDesc { color: var(--muted); margin: 0 0 14px; font-size: 14px; }
+  .item { position: relative; border-top: 3px solid var(--r, var(--line)); }
+  .item .ic { font-size: 30px; line-height: 1; }
+  .item .top { display: flex; align-items: center; gap: 12px; padding-right: 62px; }
+  .item .rar { font-size: 11px; font-weight: 800; letter-spacing: .6px; text-transform: uppercase; color: var(--r); }
+  .item.feat { box-shadow: 0 0 0 1px var(--r), 0 14px 40px -24px var(--r); }
+  .item .badge { position: absolute; top: 10px; right: 10px; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: #15301f; color: var(--green); border: 1px solid #23573a; }
+  .item .badge.hot { background: #2b2412; color: var(--gold2); border-color: #4a3d16; }
+  .item ul.contents { margin: 4px 0 0; padding-left: 18px; color: #c3c9d4; font-size: 13px; }
+  .item .preview { font-weight: 700; font-size: 14px; background: #0c0d11; padding: 6px 10px; border-radius: 8px; font-family: ui-monospace, Consolas, monospace; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .qty button { background: var(--panel2); color: var(--text); padding: 6px 10px; border-radius: 0; font-size: 14px; }
+  .qty span { min-width: 28px; text-align: center; font-weight: 700; font-size: 14px; }
+  .linkbtn { background: none; color: var(--aqua); padding: 0; font-size: 13px; font-weight: 600; text-align: left; }
+  .mine { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
+  .mine .pill { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+  .mine .pill b { color: var(--gold2); }
+  .boostbar { background: linear-gradient(90deg, #2b2412, #241530); border: 1px solid #4a3d16; border-radius: 12px; padding: 12px 16px; margin-bottom: 20px; font-weight: 600; }
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; z-index: 20; padding: 20px; }
+  .modal .card { max-width: 520px; width: 100%; max-height: 85vh; overflow-y: auto; }
+  .modal h3 { margin: 0 0 6px; }
+  .loot { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  .loot td { padding: 7px 4px; border-bottom: 1px dashed #262b35; }
+  .loot td:last-child { text-align: right; color: var(--muted); }
+  .btns { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+  .empty { color: var(--muted); padding: 40px; text-align: center; }
   .warn { background: #2b2412; border: 1px solid #4a3d16; color: var(--gold2); border-radius: 10px; padding: 10px 14px; margin-bottom: 20px; font-size: 14px; }
 </style>
 </head>
@@ -137,9 +176,33 @@
       <div class="hint" id="giftHint">You pay with your coins, they get it. They need to have joined the server before.</div>
     </div>
     <div class="ranks" id="ranks"></div>
+    <div class="note" style="margin:-18px 0 30px">PRO MAX and PREMIUM renew automatically while you have enough coins — turn it off any time.</div>
     <h2 class="section" id="extrasTitle">Extras</h2>
-    <div class="items" id="items"></div>
-    <div class="note">Prices are in coins. PRO MAX renews automatically while you have enough coins — turn it off any time.</div>
+    <div class="items" id="items" style="margin-bottom:34px"></div>
+
+    <h1 id="shopTop">The Shop</h1>
+    <p class="sub">Cosmetics, crates, boosters, Skyland gear, kits and hundreds of items. Items arrive in-game; cosmetics, keys and boosters arrive straight away.</p>
+    <div class="boostbar hidden" id="boostbar"></div>
+    <div class="mine" id="mine"></div>
+    <div class="shop">
+      <nav class="cats" id="cats"></nav>
+      <div>
+        <div class="shopbar">
+          <input type="text" id="search" placeholder="Search the shop… (try: wings, mending, elytra)" autocomplete="off" spellcheck="false">
+          <select id="sort">
+            <option value="featured">Featured first</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="rarity">Rarity</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+        <div class="chips" id="chips"></div>
+        <div class="catHead"><h2 id="catTitle">Featured</h2><span class="muted" id="catCount"></span></div>
+        <p class="catDesc" id="catDesc"></p>
+        <div class="items" id="shopItems"></div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -155,6 +218,13 @@
   let pollTimer = null;
   let profile = null;
   let giftTo = "";
+  let store = null;          // the catalog from /api/info
+  let cat = "featured", rarityFilter = "", query = "", sortBy = "featured";
+  const qtys = {};
+  const RARITY = { common: "#aab3c2", uncommon: "#4cd27a", rare: "#4f8cff", epic: "#b65cff", legendary: "#ffb02e", mythic: "#ff5fd2" };
+  const RORDER = ["common", "uncommon", "rare", "epic", "legendary", "mythic"];
+  const MC = { "0":"#000000","1":"#0000AA","2":"#00AA00","3":"#00AAAA","4":"#AA0000","5":"#AA00AA","6":"#FFAA00","7":"#AAAAAA",
+               "8":"#555555","9":"#5555FF","a":"#55FF55","b":"#55FFFF","c":"#FF5555","d":"#FF55FF","e":"#FFFF55","f":"#FFFFFF" };
 
   function el(tag, attrs = {}, ...kids) {
     const e = document.createElement(tag);
@@ -247,11 +317,73 @@
     } catch (e) { /* logout already handled */ }
   }
 
-  async function buy(item, label, price) {
-    const q = giftTo ? "Gift " + label + " to " + giftTo + " for " + fmt(price) + " coins?" : "Buy " + label + " for " + fmt(price) + " coins?";
-    if (!confirm(q)) return;
+  // Minecraft "&b&lText" -> coloured spans
+  function mc(text) {
+    const wrap = el("span");
+    let color = "#FFFFFF", bold = false, italic = false;
+    const parts = String(text).split(/(&[0-9a-fk-or])/i);
+    for (const part of parts) {
+      const m = /^&([0-9a-fk-or])$/i.exec(part);
+      if (m) {
+        const c = m[1].toLowerCase();
+        if (MC[c]) { color = MC[c]; bold = false; italic = false; }
+        else if (c === "l") bold = true; else if (c === "o") italic = true; else if (c === "r") { color = "#FFFFFF"; bold = italic = false; }
+        continue;
+      }
+      if (!part) continue;
+      const s = el("span", { style: "color:" + color + (bold ? ";font-weight:900" : "") + (italic ? ";font-style:italic" : "") }, part);
+      wrap.append(s);
+    }
+    return wrap;
+  }
+  function colorPreview(style, text) {
+    if (style === "rainbow") return el("span", { style: "background:linear-gradient(90deg,#ff4d4d,#ffd24d,#4dff88,#4dd2ff,#b44dff);-webkit-background-clip:text;background-clip:text;color:transparent" }, text);
+    if (style.startsWith("gradient:")) {
+      const [, a, b] = style.split(":");
+      return el("span", { style: "background:linear-gradient(90deg,#" + a + ",#" + b + ");-webkit-background-clip:text;background-clip:text;color:transparent" }, text);
+    }
+    return mc(style + text);
+  }
+
+  function modal(...kids) {
+    const box = el("div", { class: "modal" }, el("div", { class: "card" }, ...kids));
+    box.onclick = e => { if (e.target === box) box.remove(); };
+    document.body.append(box);
+    return box;
+  }
+
+  function confirmBuy(q) {
+    return new Promise(resolve => {
+      const yes = el("button", {}, giftTo ? "🎁 Send gift" : "Buy");
+      const no = el("button", { class: "ghost" }, "Cancel");
+      const m = modal(el("h3", {}, giftTo ? "Send a gift?" : "Confirm purchase"), el("div", {}, q), el("div", { class: "btns" }, no, yes));
+      yes.onclick = () => { m.remove(); resolve(true); };
+      no.onclick = () => { m.remove(); resolve(false); };
+    });
+  }
+
+  function showLoot(crateId, name) {
+    const c = store && store.crates[crateId];
+    if (!c) return;
+    const t = el("table", { class: "loot" });
+    for (const l of c.loot) {
+      t.append(el("tr", {}, el("td", {}, el("span", { style: "color:" + (RARITY[l.rarity] || "#fff") + ";font-weight:700" }, l.name)), el("td", {}, l.chance + "%")));
+    }
+    const close = el("button", { class: "ghost" }, "Close");
+    const m = modal(el("h3", {}, "🎁 " + c.name), el("div", { class: "muted" }, c.description), t,
+      el("div", { class: "note" }, "Open crates in-game with /crates. You never win a cosmetic you already have."), el("div", { class: "btns" }, close));
+    close.onclick = () => m.remove();
+  }
+
+  async function buy(item, label, price, qty) {
+    qty = qty || 1;
+    const what = (qty > 1 ? qty + "x " : "") + label, total = price * qty;
+    const q = giftTo ? "Gift " + what + " to " + giftTo + " for " + fmt(total) + " coins?" : "Buy " + what + " for " + fmt(total) + " coins?";
+    if (!(await confirmBuy(q))) return;
     try {
-      const r = await api("/api/buy", giftTo ? { item, giftTo } : { item });
+      const body = { item, qty };
+      if (giftTo) body.giftTo = giftTo;
+      const r = await api("/api/buy", body);
       if (r.name) render(r);
       toast(r.message || r.error || "Done", r.ok);
     } catch (e) { toast(e.message, false); }
@@ -319,8 +451,128 @@
       }
     }
     $("extrasTitle").classList.toggle("hidden", items.children.length === 0);
+    items.classList.toggle("hidden", items.children.length === 0);
+    renderMine(p);
+    renderShop();
     show("storeView");
   }
+
+  function crateName(id) { return store && store.crates[id] ? store.crates[id].name : id; }
+  function entryName(id) { const e = store && store.entries.find(x => x.ref === id && x.type === "booster"); return e ? e.name : id; }
+
+  function renderMine(p) {
+    const mine = $("mine"); mine.replaceChildren();
+    const keys = Object.entries(p.keys || {}).filter(([, n]) => n > 0);
+    const vouchers = Object.entries(p.vouchers || {}).filter(([, n]) => n > 0);
+    if (keys.length) mine.append(el("span", { class: "pill" }, "🔑 Keys: ", ...keys.map(([k, n], i) => el("span", {}, (i ? ", " : ""), el("b", {}, n + "x"), " " + crateName(k).replace(" Crate", "")))));
+    if (vouchers.length) mine.append(el("span", { class: "pill" }, "⚡ Boosters: ", el("b", {}, String(vouchers.reduce((a, [, n]) => a + n, 0))), " ready (/boosters)"));
+    mine.append(el("span", { class: "pill" }, "✨ Cosmetics owned: ", el("b", {}, String(p.cosmeticCount || 0)), " (/cosmetics)"));
+    if (p.pending && p.pending.length) mine.append(el("span", { class: "pill" }, "📦 Waiting for you in-game: ", el("b", {}, p.pending.join(", "))));
+    const bar = $("boostbar");
+    const g = store ? store.globalBoosters : [];
+    bar.classList.toggle("hidden", !g.length);
+    bar.replaceChildren(...g.map(b => el("div", {}, "⚡ Global x" + b.multiplier + " " + (b.kind === "coins" ? "coins" : "Skyland sell") + " is ON for " + b.minutesLeft + " more minutes, thanks to " + b.by + "!")));
+  }
+
+  function list() {
+    if (!store) return [];
+    let l = store.entries;
+    if (query) {
+      const q = query.toLowerCase();
+      l = l.filter(e => (e.name + " " + (e.description || "") + " " + (e.contents || []).join(" ") + " " + e.category).toLowerCase().includes(q));
+    } else if (cat === "featured") l = l.filter(e => e.featured);
+    else if (cat !== "all") l = l.filter(e => e.category === cat);
+    if (rarityFilter) l = l.filter(e => e.rarity === rarityFilter);
+    const r = e => RORDER.indexOf(e.rarity);
+    const sorted = [...l];
+    if (sortBy === "low") sorted.sort((a, b) => a.price - b.price);
+    else if (sortBy === "high") sorted.sort((a, b) => b.price - a.price);
+    else if (sortBy === "name") sorted.sort((a, b) => a.name.localeCompare(b.name));
+    else if (sortBy === "rarity") sorted.sort((a, b) => r(b) - r(a) || b.price - a.price);
+    else sorted.sort((a, b) => (b.featured - a.featured));
+    return sorted;
+  }
+
+  function renderShop() {
+    if (!store || !profile) return;
+    const p = profile;
+    // categories
+    const cats = $("cats"); cats.replaceChildren();
+    const count = id => id === "featured" ? store.entries.filter(e => e.featured).length : id === "all" ? store.entries.length : store.entries.filter(e => e.category === id).length;
+    const all = [{ id: "featured", name: "Featured", icon: "⭐" }, { id: "all", name: "Everything", icon: "🛒" }, ...store.categories];
+    for (const c of all) {
+      const b = el("button", { class: cat === c.id && !query ? "on" : "" }, el("span", {}, c.icon + "  " + c.name), el("span", { class: "n" }, String(count(c.id))));
+      b.onclick = () => { cat = c.id; query = ""; $("search").value = ""; renderShop(); $("shopTop").scrollIntoView({ behavior: "smooth" }); };
+      cats.append(b);
+    }
+    // rarity chips
+    const chips = $("chips"); chips.replaceChildren();
+    for (const r of ["", ...RORDER]) {
+      const on = rarityFilter === r;
+      const b = el("button", { class: "chip" + (on ? " on" : ""), style: on ? "background:" + (RARITY[r] || "#e8eaf0") : "" }, r ? r[0].toUpperCase() + r.slice(1) : "All rarities");
+      b.onclick = () => { rarityFilter = r; renderShop(); };
+      chips.append(b);
+    }
+    const meta = query ? { name: "Search: " + query, description: "" } : all.find(c => c.id === cat) || {};
+    $("catTitle").textContent = (meta.icon ? meta.icon + " " : "") + meta.name;
+    $("catDesc").textContent = cat === "featured" && !query ? "The best stuff in the shop." : cat === "all" && !query ? "Every single thing you can buy." : (meta.description || "");
+    const shown = list();
+    $("catCount").textContent = shown.length + " item" + (shown.length === 1 ? "" : "s");
+
+    const box = $("shopItems"); box.replaceChildren();
+    if (!shown.length) box.append(el("div", { class: "empty" }, "Nothing found. Try another search."));
+    const owned = new Set(p.owned || []);
+    for (const e of shown) {
+      const col = RARITY[e.rarity] || RARITY.common;
+      const card = el("div", { class: "card item" + (e.featured ? " feat" : ""), style: "--r:" + col });
+      const isOwned = owned.has(e.id) && !giftTo;
+      if (isOwned) card.append(el("span", { class: "badge" }, "✔ OWNED"));
+      else if (e.featured) card.append(el("span", { class: "badge hot" }, "★ HOT"));
+      card.append(el("div", { class: "top" }, el("span", { class: "ic" }, e.icon || "📦"),
+        el("div", {}, el("h4", {}, e.name), el("div", { class: "rar" }, e.rarity))));
+      if (e.preview && e.kind === "tag") card.append(el("div", { class: "preview" }, mc(e.preview), el("span", { style: "color:#fff" }, " " + p.name + ": hi!")));
+      else if (e.kind === "color" && e.style) card.append(el("div", { class: "preview" }, el("span", { style: "color:#fff" }, p.name + ": "), colorPreview(e.style, "Hello everyone!")));
+      else if (e.kind === "join" && e.preview) card.append(el("div", { class: "preview" }, mc(e.preview.replace("{player}", p.name))));
+      card.append(el("p", {}, e.description || ""));
+      if (e.contents) {
+        const ul = el("ul", { class: "contents hidden" });
+        for (const c of e.contents) ul.append(el("li", {}, c));
+        const t = el("button", { class: "linkbtn" }, "▸ What's inside (" + e.contents.length + ")");
+        t.onclick = () => { ul.classList.toggle("hidden"); t.textContent = (ul.classList.contains("hidden") ? "▸" : "▾") + " What's inside (" + e.contents.length + ")"; };
+        card.append(t, ul);
+      }
+      if (e.type === "keys" && e.crate) {
+        const t = el("button", { class: "linkbtn" }, "🎲 See the loot & chances");
+        t.onclick = () => showLoot(e.crate, e.name);
+        card.append(t);
+      }
+      const q = qtys[e.id] || 1;
+      const row = el("div", { class: "row" });
+      row.append(el("span", { class: "p" }, coin(), fmt(e.price * q)));
+      const right = el("span", { style: "display:flex;gap:8px;align-items:center" });
+      if (e.multi && !isOwned) {
+        const minus = el("button", {}, "−"), plus = el("button", {}, "+");
+        minus.onclick = () => { qtys[e.id] = Math.max(1, q - 1); renderShop(); };
+        plus.onclick = () => { qtys[e.id] = Math.min(64, q + 1); renderShop(); };
+        right.append(el("span", { class: "qty" }, minus, el("span", {}, String(q)), plus));
+      }
+      if (isOwned) right.append(el("span", { class: "muted" }, "Owned"));
+      else {
+        const poor = p.coins < e.price * q;
+        right.append(el("button", { onclick: () => buy("cat:" + e.id, e.name, e.price, q), ...(poor ? { disabled: "", title: "Need " + fmt(e.price * q - p.coins) + " more coins" } : {}) }, giftTo ? "🎁 Gift" : "Buy"));
+      }
+      row.append(right);
+      card.append(row);
+      box.append(card);
+    }
+  }
+
+  let searchTimer = null;
+  $("search").addEventListener("input", e => {
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(() => { query = e.target.value.trim(); renderShop(); }, 150);
+  });
+  $("sort").addEventListener("change", e => { sortBy = e.target.value; renderShop(); });
 
   $("giftTo").addEventListener("input", e => {
     giftTo = e.target.value.trim().replace(/[^A-Za-z0-9_]/g, "");
@@ -332,6 +584,7 @@
 
   // ---------- start ----------
   api("/api/info").then(i => {
+    if (i.store) { store = i.store; if (profile) { renderMine(profile); renderShop(); } }
     if (i.serverName) { document.title = i.serverName + " Store"; $("brand").replaceChildren(i.serverName + " ", el("span", {}, "Store")); }
   }).catch(() => {});
   if (token) loadProfile(); else show("loginView");
